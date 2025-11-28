@@ -3,7 +3,6 @@ import { Mail, Github, Linkedin, Twitter, Send, CheckCircle2, Loader2 } from "lu
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,14 +19,15 @@ import { AnimatedSection, FloatingElement } from "./animation-wrapper";
 import { MiniRobot, GeometricShape } from "./device-mockup";
 import { cn } from "@/lib/utils";
 import { apiRequest } from "@/lib/queryClient";
+import { insertContactSchema, type InsertContact } from "@shared/schema";
 
-const contactFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+const contactFormSchema = insertContactSchema.extend({
+  name: insertContactSchema.shape.name.min(2, "Name must be at least 2 characters"),
+  email: insertContactSchema.shape.email.email("Please enter a valid email address"),
+  message: insertContactSchema.shape.message.min(10, "Message must be at least 10 characters"),
 });
 
-type ContactFormValues = z.infer<typeof contactFormSchema>;
+type ContactFormValues = InsertContact;
 
 const socialLinks = [
   { icon: <Github className="w-5 h-5" />, label: "GitHub", href: "https://github.com" },
