@@ -1,0 +1,128 @@
+Create a highly visual, animation-rich portfolio website for a Mobile App Developer named Shashwat.
+The site should feel friendly, modern, handcrafted, and visually impressive — not corporate, not AI-styled, and not “cute in a childish/girly way.”
+Focus on clean shapes, soft edges, subtle humor, micro-interactions, and device-focused visuals.
+
+Global Style
+
+No gradients. Only flat colors, soft shadows, clean geometry.
+
+Smooth rounded corners, warm neutrals, minimal accent colors.
+
+Think: Playful, modern, “smart adorable” rather than “kawaii cute.”
+
+Micro-animations triggered on scroll (fade, slide, bounce, hover).
+
+Light background with subtle textures (paper, grain, or micro-dot pattern).
+
+Use real app screenshots / demo videos inside slick device mockups.
+
+Overall: clean, crisp, premium, but still charming.
+
+Hero Section
+
+A minimal scene with a floating phone in 3D doing gentle movements.
+
+Surrounding UI elements float in (icons, bubbles, mini UI cards).
+
+Small adorable characters — simple, geometric, not cartoonish — like
+tiny square robots, floating helper shapes, or neutral mascots.
+
+Headline:
+“Hi, I’m Shashwat — I build thoughtful mobile apps that feel good to use.”
+
+Short subline, visually subtle.
+A “Play Demo” button that opens a quick montage of your apps.
+
+Showcase of 3 Apps (visual, no text walls)
+
+Each app gets a distinct visual theme but all share the same minimal style.
+Each block should have:
+
+A 3D or flat device mockup
+
+Screenshots rotating or sliding
+
+A short looping demo video
+
+Background made of simple shapes, no gradients
+
+Small animations that react to scroll
+
+1️⃣ Trace to Sketch AI
+
+Visual theme: creative workspace
+
+Floating pencils, paper sheets, abstract doodle lines
+
+Phone showing AR sketch demo
+
+Simple animation of a line turning into a sketch stroke
+
+Tone: “creative but clean.”
+
+2️⃣ Rootvestor
+
+Visual theme: learning but modern
+
+Notebook blocks, card UI pieces, progress rings
+
+Soft geometric shapes representing chapters/lessons
+
+Phone showcasing dashboard + video flow
+
+Subtle animated checkmarks or progress indicators
+
+Tone: “organized, calm, trustworthy.”
+
+3️⃣ AI Chat App
+
+Visual theme: communication + motion
+
+Floating speech bubble shapes
+
+Minimal bot icon (no gimmicky faces)
+
+Chat bubbles expanding as you scroll
+
+Device showing smooth typing animation from the app
+
+Tone: “fast, modern, efficient.”
+
+About Section
+
+A clean illustrated portrait or avatar of you — simple shapes, neutral palette
+
+Floating shapes or tools around (phone, pen, cube, settings icon)
+
+Short line like:
+“I design, prototype, and build mobile apps end-to-end with care.”
+
+Skills Section (Graphic-heavy)
+
+Each skill presented as a clean badge with micro-animations
+
+On hover: badge lifts slightly with soft shadow and bounce
+
+Icons only, minimal text underneath
+
+Contact Section
+
+A minimal character (like a small neutral bot or shape mascot) holding a phone
+
+Cute but not childish
+
+Clean CTA card
+
+Soft motion effects when hovering email / links
+
+Overall vibe
+
+No gradients
+
+No neon
+
+No girly/kawaii styling
+
+No AI-template clichés
+
+Just smart, adorable, premium, animation-heavy design with strong visuals and device demos.
