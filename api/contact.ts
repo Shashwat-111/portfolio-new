@@ -1,7 +1,14 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
-import { insertContactSchema } from "../shared/schema";
+import { z } from "zod";
 import { fromError } from "zod-validation-error";
+
+// Contact form schema (inlined for Vercel serverless function compatibility)
+const insertContactSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Please enter a valid email address"),
+  message: z.string().min(1, "Message is required"),
+});
 
 // Initialize Resend (only if API key is provided)
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
