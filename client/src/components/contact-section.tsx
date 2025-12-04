@@ -30,9 +30,9 @@ const contactFormSchema = insertContactSchema.extend({
 type ContactFormValues = InsertContact;
 
 const socialLinks = [
-  { icon: <Github className="w-5 h-5" />, label: "GitHub", href: "https://github.com" },
-  { icon: <Linkedin className="w-5 h-5" />, label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: <Twitter className="w-5 h-5" />, label: "Twitter", href: "https://twitter.com" },
+  { icon: <Github className="w-5 h-5" />, label: "GitHub", href: "https://github.com/Shashwat-111" },
+  { icon: <Linkedin className="w-5 h-5" />, label: "LinkedIn", href: "https://www.linkedin.com/in/shashwatdubey15/" },
+  { icon: <Twitter className="w-5 h-5" />, label: "Twitter", href: "https://x.com/debugDubey" },
 ];
 
 export function ContactSection() {
@@ -51,7 +51,7 @@ export function ContactSection() {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
-    
+
     try {
       await apiRequest("POST", "/api/contact", data);
       setIsSuccess(true);
@@ -76,14 +76,11 @@ export function ContactSection() {
       <div className="absolute inset-0 pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative z-10">
-        <AnimatedSection className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium mb-4">
-            Get in Touch
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        <AnimatedSection className="text-left mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
             Let's Build Something Amazing
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-xl mb-4">
             Have a project in mind? I'd love to hear about it. Drop me a message and let's create something great together.
           </p>
         </AnimatedSection>
@@ -103,13 +100,14 @@ export function ContactSection() {
                 <div className="w-20 h-20">
                   <MiniRobot variant="wave" />
                 </div>
-                <FloatingElement delay={0.5} className="absolute -right-6 top-0">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                </FloatingElement>
               </motion.div>
             </div>
+
+            <FloatingElement delay={0.5} className="absolute top-8 right-8 hidden md:block">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Mail className="w-6 h-6 text-primary" />
+              </div>
+            </FloatingElement>
 
             {isSuccess ? (
               <motion.div
@@ -235,14 +233,14 @@ export function ContactSection() {
                 Or email me directly at
               </p>
               <motion.a
-                href="mailto:hello@shashwat.dev"
+                href="mailto:shashwatdubey111@gmail.com"
                 className="block text-center text-primary font-medium hover:underline mb-6"
                 whileHover={{ scale: 1.02 }}
                 data-testid="link-email"
               >
-                hello@shashwat.dev
+                shashwatdubey111@gmail.com
               </motion.a>
-              
+
               <p className="text-center text-sm text-muted-foreground mb-4">
                 Connect with me on social media
               </p>
@@ -286,13 +284,10 @@ export function ContactSection() {
 export function Footer() {
   return (
     <footer className="py-8 px-4 border-t border-border/50">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto flex items-center justify-center">
         <p className="text-sm text-muted-foreground">
-          Designed & built by{" "}
-          <span className="font-medium text-foreground">Shashwat</span>
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Made with care in {new Date().getFullYear()}
+          Vibecoded with <span className="mx-1.5">❤️</span> by{" "}
+          <span className="font-medium text-foreground">Shashwat Dubey</span>
         </p>
       </div>
     </footer>

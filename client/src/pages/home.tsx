@@ -7,12 +7,12 @@ import { ContactSection, Footer } from "@/components/contact-section";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <Header />
       <main>
         <HeroSection />
         <AppShowcaseSection />
-        <AboutSection />
+        {/* <AboutSection /> */}
         <SkillsSection />
         <ContactSection />
       </main>

@@ -36,7 +36,7 @@ export function Header() {
           whileHover={{ scale: 1.02 }}
           data-testid="link-home"
         >
-          Shashwat
+          Shashwat Dubey
         </motion.a>
 
         <div className="hidden md:flex items-center gap-1">

@@ -4,11 +4,11 @@
 
 /* LIGHT MODE - Warm Portfolio Theme with Crumpled Paper Background */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(0, 0, 0, .10);
+  --badge-outline: rgba(0, 0, 0, .05);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgba(0, 0, 0, .03);
+  --elevate-2: rgba(0, 0, 0, .08);
   --background: 30 20% 97.5%;
   --foreground: 25 15% 15%;
   --border: 30 15% 90%;
@@ -92,12 +92,37 @@
     @apply border-border;
   }
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    background-image: 
-      url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CfilterSparsENoise id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' result='noise' seed='1'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100' height='100' fill='%23f5ede0' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
+  html {
+    position: relative;
+  }
+
+  html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/paperBackground.png");
+    background-size: cover;
+    background-position: center;
     background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: hsl(var(--background));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  body {
+    @apply font-sans antialiased text-foreground;
+    background: transparent;
+    position: relative;
+  }
+
+  /* Improve image quality in phone mockups */
+  img {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 

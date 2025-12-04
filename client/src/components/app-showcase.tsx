@@ -1,14 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { 
-  Pencil, 
-  FileImage, 
-  Wand2, 
-  BookOpen, 
-  TrendingUp, 
-  CheckCircle2, 
-  MessageCircle, 
-  Bot, 
+import {
+  Pencil,
+  FileImage,
+  Wand2,
+  BookOpen,
+  TrendingUp,
+  CheckCircle2,
+  MessageCircle,
+  Bot,
   Send,
   Layers,
   BarChart3,
@@ -24,10 +24,14 @@ interface AppShowcaseProps {
   title: string;
   subtitle: string;
   description: string;
-  features: { icon: React.ReactNode; text: string }[];
   theme: "creative" | "learning" | "communication";
   reversed?: boolean;
-  phoneContent: React.ReactNode;
+  phoneContent?: React.ReactNode;
+  phoneVideoSrc?: string;
+  phoneVideoPlaybackRate?: number;
+  phoneVideoPoster?: string;
+  stats?: string;
+  googlePlayUrl?: string;
 }
 
 function AppShowcase({
@@ -35,10 +39,14 @@ function AppShowcase({
   title,
   subtitle,
   description,
-  features,
   theme,
   reversed = false,
   phoneContent,
+  phoneVideoSrc,
+  phoneVideoPlaybackRate,
+  phoneVideoPoster,
+  stats,
+  googlePlayUrl,
 }: AppShowcaseProps) {
   const themeColors = {
     creative: {
@@ -64,7 +72,7 @@ function AppShowcase({
     <div
       id={id}
       className={cn(
-        "grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-16 lg:py-24",
+        "grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-12 lg:py-16",
         reversed && "lg:grid-flow-col-dense"
       )}
     >
@@ -78,24 +86,51 @@ function AppShowcase({
           {subtitle}
         </motion.span>
 
-        <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{title}</h3>
-        
+        <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-6">{title}</h3>
+
+        {stats && (
+          <motion.div
+            className="text-sm md:text-base text-muted-foreground/80 mb-6 max-w-lg mx-auto lg:mx-0 space-y-1"
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            {stats.split(" • ").map((stat, index) => (
+              <div key={index} className="flex items-center gap-2">
+                <span className="text-foreground/40">•</span>
+                <span>{stat}</span>
+              </div>
+            ))}
+          </motion.div>
+        )}
+
         <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
           {description}
         </p>
 
-        <StaggerContainer className="space-y-3" staggerDelay={0.1}>
-          {features.map((feature, index) => (
-            <StaggerItem key={index}>
-              <div className="flex items-center gap-3 text-left">
-                <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center bg-muted", colors.accent)}>
-                  {feature.icon}
-                </div>
-                <span className="text-foreground/80">{feature.text}</span>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        {googlePlayUrl && (
+          <motion.div
+            className="flex justify-center lg:justify-start mb-8"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            viewport={{ once: true }}
+          >
+            <a
+              href={googlePlayUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block transition-transform hover:scale-105 active:scale-95"
+            >
+              <img
+                src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                alt="Get it on Google Play"
+                className="h-14 md:h-16"
+              />
+            </a>
+          </motion.div>
+        )}
       </AnimatedSection>
 
       <AnimatedSection
@@ -109,7 +144,13 @@ function AppShowcase({
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             style={{ perspective: "1000px" }}
           >
-            <PhoneMockup>{phoneContent}</PhoneMockup>
+            <PhoneMockup
+              videoSrc={phoneVideoSrc}
+              videoPlaybackRate={phoneVideoPlaybackRate}
+              videoPoster={phoneVideoPoster}
+            >
+              {phoneContent}
+            </PhoneMockup>
           </motion.div>
 
           <FloatingElement delay={0.3} className="absolute -top-6 -left-8 hidden lg:block">
@@ -370,64 +411,51 @@ export function AppShowcaseSection() {
   return (
     <section id="work" className="py-16 lg:py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Featured Work
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+        <AnimatedSection className="text-left mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Apps I've Built
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-2xl mb-4">
             Each project is crafted with attention to detail, smooth interactions, and a focus on user experience.
           </p>
         </AnimatedSection>
 
         <AppShowcase
           id="trace-to-sketch"
-          title="Trace to Sketch AI"
+          title="MagicSketch : AI & AR Drawing"
           subtitle="Creative Tool"
-          description="Transform photos into beautiful sketches with AI-powered precision. Perfect for artists and designers who want to quickly create stunning artwork."
-          features={[
-            { icon: <Pencil className="w-4 h-4" />, text: "Real-time AR sketch overlay" },
-            { icon: <Wand2 className="w-4 h-4" />, text: "AI-powered line detection" },
-            { icon: <Layers className="w-4 h-4" />, text: "Multiple art styles" },
-          ]}
+          description="Transform photos into beautiful sketches with AI. Perfect for artists and designers who want to quickly create stunning artwork."
           theme="creative"
-          phoneContent={<TraceToSketchScreen />}
+          phoneVideoSrc="/videos/magicSketchDemo.mp4"
+          phoneVideoPlaybackRate={2}
+          stats="25k+ downloads • $500+ revenue • End-to-end solo build (idea → production)"
+          googlePlayUrl="https://play.google.com/store/apps/details?id=com.lunatictech.tracetosketch"
         />
 
-        <div className="h-px bg-border/50 my-8" />
+        <div className="h-px bg-border/50 my-12" />
 
         <AppShowcase
           id="rootvestor"
           title="Rootvestor"
           subtitle="Learning Platform"
-          description="Learn the fundamentals of investing through bite-sized lessons and interactive content. Track your progress and build your financial knowledge."
-          features={[
-            { icon: <BookOpen className="w-4 h-4" />, text: "Structured learning paths" },
-            { icon: <TrendingUp className="w-4 h-4" />, text: "Real market simulations" },
-            { icon: <CheckCircle2 className="w-4 h-4" />, text: "Progress tracking" },
-          ]}
+          description="A gamified education platform that turns finance and entrepreneurship into simple, interactive, and genuinely enjoyable learning experiences."
           theme="learning"
           reversed
-          phoneContent={<RootvestorScreen />}
+          phoneVideoSrc="/videos/RV_Mock_video.mp4"
+          phoneVideoPlaybackRate={2}
+          stats="5+ schools using the pilot version • Developed the complete mobile app independently"
         />
 
-        <div className="h-px bg-border/50 my-8" />
+        {/* <div className="h-px bg-border/50 my-8" />
 
         <AppShowcase
           id="ai-chat"
           title="AI Chat Assistant"
           subtitle="Communication"
           description="A fast, intuitive chat interface powered by advanced AI. Get instant answers and have natural conversations on any topic."
-          features={[
-            { icon: <Bot className="w-4 h-4" />, text: "Advanced AI responses" },
-            { icon: <MessageCircle className="w-4 h-4" />, text: "Natural conversations" },
-            { icon: <Zap className="w-4 h-4" />, text: "Lightning-fast replies" },
-          ]}
           theme="communication"
           phoneContent={<AIChatScreen />}
-        />
+        /> */}
       </div>
     </section>
   );

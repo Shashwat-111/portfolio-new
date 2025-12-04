@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { 
-  Smartphone, 
-  Code2, 
-  Palette, 
-  Database, 
-  Cloud, 
+import {
+  Smartphone,
+  Code2,
+  Palette,
+  Database,
+  Cloud,
   GitBranch,
   Figma,
   Layers,
@@ -13,17 +13,17 @@ import {
   TestTube,
   Rocket
 } from "lucide-react";
-import { SiSwift, SiKotlin, SiReact, SiTypescript, SiFirebase, SiFlutter } from "react-icons/si";
+import { SiNodedotjs, SiJavascript, SiSupabase, SiFirebase, SiFlutter, SiMongodb } from "react-icons/si";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./animation-wrapper";
 import { cn } from "@/lib/utils";
 
 const skills = [
-  { icon: <SiSwift className="w-6 h-6" />, label: "Swift", color: "text-orange-500" },
-  { icon: <SiKotlin className="w-6 h-6" />, label: "Kotlin", color: "text-purple-500" },
-  { icon: <SiReact className="w-6 h-6" />, label: "React Native", color: "text-cyan-500" },
   { icon: <SiFlutter className="w-6 h-6" />, label: "Flutter", color: "text-sky-400" },
-  { icon: <SiTypescript className="w-6 h-6" />, label: "TypeScript", color: "text-blue-500" },
   { icon: <SiFirebase className="w-6 h-6" />, label: "Firebase", color: "text-amber-500" },
+  { icon: <SiSupabase className="w-6 h-6" />, label: "Supabase", color: "text-emerald-500" },
+  { icon: <SiMongodb className="w-6 h-6" />, label: "MongoDB", color: "text-green-600" },
+  { icon: <SiJavascript className="w-6 h-6" />, label: "JavaScript", color: "text-yellow-500" },
+  { icon: <SiNodedotjs className="w-6 h-6" />, label: "Node.js", color: "text-green-500" },
   { icon: <Figma className="w-6 h-6" />, label: "Figma", color: "text-pink-500" },
   { icon: <Palette className="w-6 h-6" />, label: "UI/UX Design", color: "text-violet-500" },
   { icon: <Database className="w-6 h-6" />, label: "Databases", color: "text-emerald-500" },
@@ -36,14 +36,11 @@ export function SkillsSection() {
   return (
     <section id="skills" className="py-16 lg:py-24 px-4 bg-card/50">
       <div className="max-w-5xl mx-auto">
-        <AnimatedSection className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Tech Stack
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        <AnimatedSection className="text-left mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
             Skills & Technologies
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-xl mb-4">
             The tools and technologies I use to bring ideas to life.
           </p>
         </AnimatedSection>
@@ -80,11 +77,11 @@ export function SkillsSection() {
           ))}
         </StaggerContainer>
 
-        <AnimatedSection delay={0.4} className="mt-16">
+        <AnimatedSection delay={0.4} className="mt-12">
           <div className="grid md:grid-cols-4 gap-6 text-center">
             {[
-              { value: "5+", label: "Years Experience" },
-              { value: "20+", label: "Apps Delivered" },
+              { value: "2+", label: "Years Experience" },
+              { value: "10+", label: "Apps Delivered" },
               { value: "50K+", label: "App Downloads" },
               { value: "100%", label: "Client Satisfaction" },
             ].map((stat, i) => (

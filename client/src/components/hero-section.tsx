@@ -8,7 +8,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-20 px-4"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
 
@@ -40,8 +40,8 @@ export function HeroSection() {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 dark:bg-primary/15 text-primary text-sm font-medium mb-6"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>Mobile App Developer</span>
+            <Smartphone className="w-4 h-4" />
+            <span>Mobile Engineer</span>
           </motion.div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
@@ -57,8 +57,8 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-            I build thoughtful mobile apps that feel good to use. From concept to App Store, I craft experiences people love.
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+            I build beautiful mobile apps that feel simple, fast, and intuitive.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -91,7 +91,25 @@ export function HeroSection() {
 
         <AnimatedSection direction="left" delay={0.3} className="relative flex justify-center z-10">
           <div className="relative">
-            <FloatingPhone>
+            {/* 
+              To use a real screenshot or video, uncomment and update the imageSrc or videoSrc prop:
+              
+              Option 1: Use an image screenshot
+              <FloatingPhone imageSrc="/screenshots/hero-app.png" imageAlt="My App Screenshot" />
+              
+              Option 2: Use a video demo
+              <FloatingPhone 
+                videoSrc="/videos/app-demo.mp4" 
+                videoAutoplay={true}
+                videoLoop={true}
+                videoMuted={true}
+              />
+            */}
+            <FloatingPhone
+              imageSrc="/screenshots/Rv_home_screen.png"
+              imageAlt="Rootvestor Home Screen"
+            >
+              {/* Fallback placeholder UI - shown when no imageSrc or videoSrc is provided */}
               <div className="w-full h-full bg-card flex flex-col items-center justify-center p-6">
                 <div className="w-full space-y-4">
                   <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
@@ -138,11 +156,11 @@ export function HeroSection() {
             </FloatingPhone>
 
             <FloatingElement delay={0.2} className="absolute -top-4 -left-16 hidden lg:block">
-              <FloatingUICard icon={<Code2 className="w-4 h-4" />} label="Swift" />
+              <FloatingUICard icon={<Code2 className="w-4 h-4" />} label="Node" />
             </FloatingElement>
 
             <FloatingElement delay={0.6} className="absolute top-20 -right-20 hidden lg:block">
-              <FloatingUICard icon={<Zap className="w-4 h-4" />} label="React Native" />
+              <FloatingUICard icon={<Zap className="w-4 h-4" />} label="Flutter" />
             </FloatingElement>
 
             <FloatingElement delay={1} className="absolute -bottom-8 -left-12 hidden lg:block">

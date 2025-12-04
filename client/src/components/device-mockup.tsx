@@ -1,32 +1,134 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useRef, useEffect, useState } from "react";
 
 interface PhoneMockupProps {
   children?: React.ReactNode;
   className?: string;
   screenClassName?: string;
+  imageSrc?: string;
+  videoSrc?: string;
+  imageAlt?: string;
+  videoAutoplay?: boolean;
+  videoLoop?: boolean;
+  videoMuted?: boolean;
+  videoPlaybackRate?: number;
+  videoPoster?: string;
 }
 
-export function PhoneMockup({ children, className, screenClassName }: PhoneMockupProps) {
+export function PhoneMockup({
+  children,
+  className,
+  screenClassName,
+  imageSrc,
+  videoSrc,
+  imageAlt = "App screenshot",
+  videoAutoplay = true,
+  videoLoop = true,
+  videoMuted = true,
+  videoPlaybackRate,
+  videoPoster,
+}: PhoneMockupProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current && videoPlaybackRate !== undefined) {
+      videoRef.current.playbackRate = videoPlaybackRate;
+    }
+  }, [videoPlaybackRate]);
+
+  // Lazy load video when it comes into view
+  useEffect(() => {
+    if (!videoSrc || !containerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setShouldLoadVideo(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: "50px" } // Start loading 50px before video enters viewport
+    );
+
+    observer.observe(containerRef.current);
+
+    return () => observer.disconnect();
+  }, [videoSrc]);
+
   return (
     <div
       className={cn(
-        "relative w-[280px] h-[580px] rounded-[40px] p-3",
+        "relative rounded-[40px] p-3 shadow-2xl",
         "bg-foreground/90 dark:bg-foreground/80",
-        "shadow-2xl",
+        // Increased size to better fit 1170x2532 without downscaling blur
+        "w-[320px] h-[680px]",
         className
       )}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-foreground/90 dark:bg-foreground/80 rounded-b-2xl z-10" />
+
       <div
+        ref={containerRef}
         className={cn(
           "w-full h-full rounded-[28px] overflow-hidden",
-          "bg-card",
+          videoSrc ? "bg-black" : "bg-card",
           screenClassName
         )}
+        style={{
+          // Match device aspect ratio exactly (1170/2532)
+          aspectRatio: "1170 / 2532",
+        }}
       >
-        {children}
+        {videoSrc ? (
+          shouldLoadVideo ? (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              autoPlay={videoAutoplay}
+              loop={videoLoop}
+              muted={videoMuted}
+              playsInline
+              preload="metadata"
+              poster={videoPoster}
+              className="w-full h-full object-cover"
+            />
+          ) : videoPoster ? (
+            <img
+              src={videoPoster}
+              alt={imageAlt}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full bg-black flex items-center justify-center">
+              <div className="w-12 h-12 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
+            </div>
+          )
+        ) : imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className="w-full h-full object-contain"
+            style={{
+              // Highest quality rendering — no blur
+              imageRendering: "crisp-edges",
+
+              // Avoid GPU blurring (removed translateZ and will-change)
+              WebkitBackfaceVisibility: "hidden",
+              backfaceVisibility: "hidden",
+            }}
+            loading="eager"
+            decoding="sync"
+          />
+        ) : (
+          children
+        )}
       </div>
+
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-muted-foreground/30 rounded-full" />
     </div>
   );
@@ -35,28 +137,54 @@ export function PhoneMockup({ children, className, screenClassName }: PhoneMocku
 interface FloatingPhoneProps {
   children?: React.ReactNode;
   className?: string;
+  imageSrc?: string;
+  videoSrc?: string;
+  imageAlt?: string;
+  videoAutoplay?: boolean;
+  videoLoop?: boolean;
+  videoMuted?: boolean;
+  videoPlaybackRate?: number;
+  videoPoster?: string;
 }
 
-export function FloatingPhone({ children, className }: FloatingPhoneProps) {
+export function FloatingPhone({
+  children,
+  className,
+  imageSrc,
+  videoSrc,
+  imageAlt,
+  videoAutoplay,
+  videoLoop,
+  videoMuted,
+  videoPlaybackRate,
+  videoPoster,
+}: FloatingPhoneProps) {
   return (
     <motion.div
       className={cn("relative", className)}
       animate={{
-        y: [0, -15, 0],
-        rotateY: [0, 5, 0, -5, 0],
-        rotateX: [0, 3, 0],
+        y: [0, -12, 0],
       }}
       transition={{
         duration: 6,
         repeat: Infinity,
         ease: "easeInOut",
       }}
-      style={{
-        perspective: "1000px",
-        transformStyle: "preserve-3d",
-      }}
+      // Removed perspective/3D to avoid GPU blur
     >
-      <PhoneMockup>{children}</PhoneMockup>
+      <PhoneMockup
+        imageSrc={imageSrc}
+        videoSrc={videoSrc}
+        imageAlt={imageAlt}
+        videoAutoplay={videoAutoplay}
+        videoLoop={videoLoop}
+        videoMuted={videoMuted}
+        videoPlaybackRate={videoPlaybackRate}
+        videoPoster={videoPoster}
+      >
+        {children}
+      </PhoneMockup>
+
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-48 h-4 bg-foreground/5 dark:bg-foreground/10 blur-xl rounded-full" />
     </motion.div>
   );
