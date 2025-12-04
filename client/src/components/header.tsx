@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
@@ -32,6 +31,10 @@ export function Header() {
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 py-3 rounded-2xl bg-card/80 backdrop-blur-md border border-border/50 shadow-lg">
         <motion.a
           href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="text-xl font-bold text-foreground tracking-tight"
           whileHover={{ scale: 1.02 }}
           data-testid="link-home"
@@ -39,7 +42,7 @@ export function Header() {
           Shashwat Dubey
         </motion.a>
 
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
             <motion.button
               key={link.href}
@@ -54,6 +57,18 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2">
+          <motion.a
+            href="/resume.pdf"
+            download="Shashwat_Dubey_Resume.pdf"
+            className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-download-cv"
+          >
+            <Download className="h-4 w-4" />
+            Download CV
+          </motion.a>
+
           <Button
             size="icon"
             variant="ghost"
@@ -88,6 +103,19 @@ export function Header() {
                 {link.label}
               </button>
             ))}
+            <a
+              href="/resume.pdf"
+              download="Shashwat_Dubey_Resume.pdf"
+              className={cn(
+                "px-4 py-3 text-left text-sm font-medium rounded-xl",
+                "text-foreground bg-primary text-primary-foreground",
+                "hover:bg-primary/90 transition-colors flex items-center gap-2"
+              )}
+              data-testid="button-mobile-download-cv"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
           </div>
         </motion.div>
       )}
